@@ -1,0 +1,9 @@
+{
+  "name": "착한대형택시",
+  "short_name": "착한대형택시",
+  "description": "부산 출발 24시간 예약제 · 김해공항 픽드랍 · 전국 장거리 택시",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0B1320",
+  "theme_color": "#0B1320"
+}
