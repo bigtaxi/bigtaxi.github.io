@@ -10,6 +10,11 @@
 <meta name="author" content="착한대형택시 (부산 개인택시)">
 <meta name="theme-color" content="#0B1320">
 <link rel="canonical" href="https://bigtaxi.github.io/">
+<link rel="alternate" hreflang="ko" href="https://bigtaxi.github.io/">
+<link rel="alternate" hreflang="zh-Hant" href="https://bigtaxi.github.io/zh/">
+<link rel="alternate" hreflang="zh-TW" href="https://bigtaxi.github.io/zh/">
+<link rel="alternate" hreflang="ja" href="https://bigtaxi.github.io/ja/">
+<link rel="alternate" hreflang="x-default" href="https://bigtaxi.github.io/">
 
 <!-- Open Graph (카카오톡·네이버·페이스북·LINE 공유 미리보기) -->
 <meta property="og:type" content="website">
@@ -124,9 +129,10 @@
     flex-shrink: 0;
   }
   .lang-btn {
+    display: inline-flex; align-items: center; justify-content: center;
     border: 0; background: transparent; color: rgba(255, 255, 255, 0.78);
     font-size: 12px; font-weight: 600; padding: 6px 10px; min-height: 32px;
-    border-radius: 999px; cursor: pointer; white-space: nowrap;
+    border-radius: 999px; cursor: pointer; white-space: nowrap; text-decoration: none;
   }
   .lang-btn.active { background: var(--gold); color: var(--night); }
 
@@ -361,10 +367,10 @@
       <span data-i18n="brand">착한대형택시</span>
     </a>
     <nav class="lang-switch" aria-label="Language">
-      <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh">繁體中文</button>
-      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
-      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <a class="lang-btn active" href="/" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+      <a class="lang-btn" href="/zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a class="lang-btn" href="/ja/" hreflang="ja" lang="ja">日本語</a>
+      <button type="button" class="lang-btn" data-lang="en" lang="en">EN</button>
     </nav>
   </div>
 </header>
@@ -1078,7 +1084,7 @@
     const to = $("#q-to").value.trim() || (currentLang === "ko" ? "(도착지 입력)" : currentLang === "zh" ? "(目的地)" : currentLang === "ja" ? "(到着地を入力)" : "(Destination)");
     const date = $("#q-date").value || "-";
     const time = $("#q-time").value || (currentLang === "ko" ? "협의" : currentLang === "zh" ? "時間另議" : currentLang === "ja" ? "応相談" : "TBD");
-    const trip = $("#q-trip").value;
+    const trip = ($("#q-trip").selectedOptions[0] ? $("#q-trip").selectedOptions[0].textContent.trim() : $("#q-trip").value);
     const note = $("#q-note").value.trim();
 
     let text = "";
@@ -1089,11 +1095,11 @@
       text = `[善良大型計程車 預約報價]\n• 出發地: ${from}\n• 目的地: ${to}\n• 日期時間: ${date} ${time}\n• 類型: ${trip}\n• 人數/行李: ${state.pax}人 / ${state.bags}件`;
       if (note) text += `\n• 備註: ${note}`;
     } else if (currentLang === "ja") {
-      const tripJa = { "편도": "片道（편도）", "왕복": "往復（왕복）", "시간 대절 / 투어": "時間貸切・ツアー（시간 대절 / 투어）" }[trip] || trip;
-      text = `[親切大型タクシー 予約・見積り]\n• 出発: ${from}\n• 到着: ${to}\n• 日時: ${date} ${time}\n• 区分: ${tripJa}\n• 人数/荷物: ${state.pax}名 / スーツケース${state.bags}個`;
+      text = `[親切大型タクシー 予約・見積り]\n• 出発: ${from}\n• 到着: ${to}\n• 日時: ${date} ${time}\n• 区分: ${trip}\n• 人数/荷物: ${state.pax}名 / スーツケース${state.bags}個`;
       if (note) text += `\n• 備考: ${note}`;
     } else {
-      text = `[Good Jumbo Taxi Booking Inquiry]\n• From: ${from}\n• To: ${to}\n• When: ${date} ${time}\n• Type: ${trip}\n• Group/Bags: ${state.pax} pax / ${state.bags} bags`;
+      const tripEn = ["One-way", "Round-trip", "Charter / Tour"][$("#q-trip").selectedIndex] || trip;
+      text = `[Good Jumbo Taxi Booking Inquiry]\n• From: ${from}\n• To: ${to}\n• When: ${date} ${time}\n• Type: ${tripEn}\n• Group/Bags: ${state.pax} pax / ${state.bags} bags`;
       if (note) text += `\n• Note: ${note}`;
     }
     $("#quote-preview").textContent = text;
@@ -1111,7 +1117,7 @@
     updatePreview();
   }
 
-  $$(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+  $$("button.lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
   $$(".tab-btn").forEach((btn) => btn.addEventListener("click", () => {
     const id = btn.dataset.tab;
     $$(".tab-btn").forEach((b) => b.classList.toggle("active", b === btn));
