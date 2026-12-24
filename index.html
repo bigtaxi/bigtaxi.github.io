@@ -234,6 +234,7 @@
     font-size: 27px; font-weight: 800; color: var(--night); white-space: nowrap;
   }
   .fare-price small { font-family: "Pretendard", sans-serif; font-size: 13px; font-weight: 600; color: var(--ink-sub); margin-left: 2px; }
+  .fare-price.ask { font-family: inherit; font-size: 16px; font-weight: 700; color: var(--ink-sub); }
   .notice-box {
     margin-top: 14px; background: var(--gold-soft); border: 1px solid rgba(212, 158, 0, 0.35);
     border-radius: var(--radius-sm); padding: 12px 14px; font-size: 13.5px; color: #523E00; word-break: keep-all;
@@ -449,7 +450,7 @@
       </div>
       <div class="strength-item">
         <strong data-i18n="s2t">심야·새벽 무할증</strong>
-        <p data-i18n="s2d">김해공항 픽드랍 정찰 안내, 시간대 추가금 없음</p>
+        <p data-i18n="s2d">심야·새벽 시간대 추가금 없음</p>
       </div>
       <div class="strength-item">
         <strong data-i18n="s3t">24시간 사전 예약</strong>
@@ -482,34 +483,34 @@
           <div class="fare-row">
             <div>
               <span class="fare-route" data-i18n="rSeomyeon">김해공항 ↔ 서면</span>
-              <span class="fare-sub" data-i18n="rOneWay">편도 정찰 기준 · 심야 추가금 없음</span>
+              <span class="fare-sub" data-i18n="rOneWay">편도 · 심야 추가금 없음</span>
             </div>
-            <div class="fare-price">50,000<small data-i18n="won">원</small></div>
+            <div class="fare-price ask" data-i18n="fareAsk">견적 문의</div>
           </div>
           <div class="fare-row">
             <div>
               <span class="fare-route" data-i18n="rGwangalli">김해공항 ↔ 광안리</span>
-              <span class="fare-sub" data-i18n="rOneWay">편도 정찰 기준 · 심야 추가금 없음</span>
+              <span class="fare-sub" data-i18n="rOneWay">편도 · 심야 추가금 없음</span>
             </div>
-            <div class="fare-price">60,000<small data-i18n="won">원</small></div>
+            <div class="fare-price ask" data-i18n="fareAsk">견적 문의</div>
           </div>
           <div class="fare-row">
             <div>
               <span class="fare-route" data-i18n="rHaeundae">김해공항 ↔ 해운대</span>
-              <span class="fare-sub" data-i18n="rOneWay">편도 정찰 기준 · 심야 추가금 없음</span>
+              <span class="fare-sub" data-i18n="rOneWay">편도 · 심야 추가금 없음</span>
             </div>
-            <div class="fare-price">70,000<small data-i18n="won">원</small></div>
+            <div class="fare-price ask" data-i18n="fareAsk">견적 문의</div>
           </div>
           <div class="fare-row">
             <div>
               <span class="fare-route" data-i18n="rGijang">김해공항 ↔ 기장</span>
-              <span class="fare-sub" data-i18n="rOneWay">편도 정찰 기준 · 심야 추가금 없음</span>
+              <span class="fare-sub" data-i18n="rOneWay">편도 · 심야 추가금 없음</span>
             </div>
-            <div class="fare-price">80,000<small data-i18n="won">원</small></div>
+            <div class="fare-price ask" data-i18n="fareAsk">견적 문의</div>
           </div>
         </div>
         <div class="notice-box" data-i18n="airportNote">
-          ※ 위 요금은 기본 승용(최대 4인 · 캐리어 3개) 기준 안내가입니다. 대형 차량 배차나 인원·짐이 많은 경우 예약 시 미리 정확한 금액을 안내해 드립니다.
+          ※ 출발지·도착지·인원·짐 개수에 맞춰 예약 시 미리 요금을 안내해 드립니다.
         </div>
       </div>
     </div>
@@ -678,7 +679,7 @@
           <span class="plus">+</span>
         </button>
         <div class="faq-a" data-i18n="f1a">
-          네, 24시간 사전 예약으로 운행합니다. 김해공항 픽드랍 정찰 안내 구간은 심야·새벽 추가 요금이 없습니다.
+          네, 24시간 사전 예약으로 운행합니다. 김해공항 픽드랍 구간은 심야·새벽 추가 요금이 없습니다.
         </div>
       </div>
       <div class="faq-item">
@@ -734,7 +735,7 @@
       s1t: "수행기사 출신 운행",
       s1d: "정확한 시간 약속과 부드럽고 안전한 의전 주행",
       s2t: "심야·새벽 무할증",
-      s2d: "김해공항 픽드랍 정찰 안내, 시간대 추가금 없음",
+      s2d: "심야·새벽 시간대 추가금 없음",
       s3t: "24시간 사전 예약",
       s3d: "전화·문자·LINE으로 간편하게 일정과 요금 확인",
       s4t: "투명한 사전 견적",
@@ -748,9 +749,10 @@
       rGwangalli: "김해공항 ↔ 광안리",
       rHaeundae: "김해공항 ↔ 해운대",
       rGijang: "김해공항 ↔ 기장",
-      rOneWay: "편도 정찰 기준 · 심야 추가금 없음",
+      rOneWay: "편도 · 심야 추가금 없음",
+      fareAsk: "견적 문의",
       won: "원",
-      airportNote: "※ 위 요금은 기본 승용(최대 4인 · 캐리어 3개) 기준 안내가입니다. 대형 차량 배차나 인원·짐이 많은 경우 예약 시 미리 정확한 금액을 안내해 드립니다.",
+      airportNote: "※ 출발지·도착지·인원·짐 개수에 맞춰 예약 시 미리 요금을 안내해 드립니다.",
       l1t: "서울 · 수도권",
       l1d: "병원 진료 왕복, 출장, 가족 이동, 인천공항 연결",
       l2t: "강원 · 중부권",
@@ -795,7 +797,7 @@
       chLineDesc: "QR 코드를 스캔해 LINE으로 출발지·도착지·항공편명·인원을 보내주시면 빠르게 회신해 드립니다.",
       faqTitle: "자주 묻는 질문",
       f1q: "새벽이나 늦은 밤에도 예약할 수 있나요?",
-      f1a: "네, 24시간 사전 예약으로 운행합니다. 김해공항 픽드랍 정찰 안내 구간은 심야·새벽 추가 요금이 없습니다.",
+      f1a: "네, 24시간 사전 예약으로 운행합니다. 김해공항 픽드랍 구간은 심야·새벽 추가 요금이 없습니다.",
       f2q: "요금은 언제, 어떻게 안내받나요?",
       f2a: "전화나 문자, LINE으로 출발지·도착지·날짜·인원·짐 개수를 알려주시면 출발 전에 미리 정확한 금액과 예상 소요시간을 안내해 드립니다.",
       f3q: "서울·지방 병원 왕복이나 대기 운행도 가능한가요?",
@@ -817,7 +819,7 @@
       s1t: "隨行司機出身",
       s1d: "準時守信，平穩安全的專屬接送服務",
       s2t: "深夜・清晨不加價",
-      s2d: "金海機場固定價格，深夜凌晨不收額外費用",
+      s2d: "深夜・清晨時段不收額外費用",
       s3t: "24小時線上預約",
       s3d: "透過電話、簡訊或 LINE 輕鬆確認行程",
       s4t: "透明事前報價",
@@ -831,9 +833,10 @@
       rGwangalli: "金海機場 ↔ 廣安里",
       rHaeundae: "金海機場 ↔ 海雲台",
       rGijang: "金海機場 ↔ 機張",
-      rOneWay: "單程固定價格・深夜不加價",
+      rOneWay: "單程・深夜不加價",
+      fareAsk: "歡迎詢價",
       won: "韓元",
-      airportNote: "※ 以上為基本轎車（最多 4 人・3 件行李箱）單程價格。如需大型車輛或人數行李較多，請預約時先確認報價。",
+      airportNote: "※ 依出發地、目的地、人數與行李數量，預約時事前清楚報價。",
       l1t: "首爾・首都圈",
       l1d: "醫院往返、商務出差、家族移動、仁川機場銜接",
       l2t: "江原・中部地區",
@@ -878,7 +881,7 @@
       chLineDesc: "掃描 QR Code 加入 LINE，傳送出發地、目的地、航班編號與人數即可快速報價。",
       faqTitle: "常見問題",
       f1q: "深夜或凌晨班機也可以預約嗎？",
-      f1a: "可以，採 24 小時預約制，金海機場接送固定價格方案不另收深夜或清晨加價。",
+      f1a: "可以，採 24 小時預約制，金海機場接送不另收深夜或清晨加價。",
       f2q: "什麼時候會知道準確費用？",
       f2a: "請告知出發地、目的地、日期、人數與行李數量，我們會在出發前提供清楚的報價與預估車程。",
       f3q: "可以安排跨區長途包車或往返接送嗎？",
@@ -900,7 +903,7 @@
       s1t: "役員専属ドライバー出身",
       s1d: "正確な時間と、穏やかで安全な送迎運転",
       s2t: "深夜・早朝も割増なし",
-      s2d: "金海空港送迎は固定料金、時間帯による追加料金なし",
+      s2d: "深夜・早朝時間帯の追加料金なし",
       s3t: "24時間 事前予約",
       s3d: "電話・SMS・LINEで日程と料金をかんたん確認",
       s4t: "明瞭な事前見積り",
@@ -914,9 +917,10 @@
       rGwangalli: "金海空港 ↔ 広安里",
       rHaeundae: "金海空港 ↔ 海雲台",
       rGijang: "金海空港 ↔ 機張",
-      rOneWay: "片道定額・深夜割増なし",
+      rOneWay: "片道・深夜割増なし",
+      fareAsk: "お見積り",
       won: "ウォン",
-      airportNote: "※ 上記は基本車両（最大4名・スーツケース3個）の片道参考料金です。大型車両の手配や人数・荷物が多い場合は、ご予約時により正確な料金をご案内いたします。",
+      airportNote: "※ 出発地・目的地・人数・荷物数に合わせて予約時に事前に料金をご案内いたします。",
       l1t: "ソウル・首都圏",
       l1d: "病院の通院往復、出張、家族の移動、仁川空港への送迎",
       l2t: "江原・中部圏",
@@ -961,7 +965,7 @@
       chLineDesc: "QRコードを読み取り、LINEで出発地・到着地・航空便名・人数をお送りいただければ、迅速にご返信いたします。",
       faqTitle: "よくあるご質問",
       f1q: "深夜や早朝でも予約できますか？",
-      f1a: "はい、24時間の事前予約制で運行しております。金海空港送迎の固定料金区間では、深夜・早朝の追加料金はございません。",
+      f1a: "はい、24時間の事前予約制で運行しております。金海空港送迎では、深夜・早朝の追加料金はございません。",
       f2q: "料金はいつ、どのように確認できますか？",
       f2a: "電話・SMS・LINEで出発地・到着地・日時・人数・荷物の数をお知らせいただければ、出発前に正確な料金と所要時間をご案内いたします。",
       f3q: "ソウルなど地方の病院への往復や、待機を含む運行も可能ですか？",
@@ -983,7 +987,7 @@
       s1t: "Executive Chauffeur",
       s1d: "Punctual, smooth, and safe private driving",
       s2t: "No Night Surcharge",
-      s2d: "Fixed airport reference fares, day or night",
+      s2d: "No extra fee for late-night or early rides",
       s3t: "24/7 Advance Booking",
       s3d: "Book easily by phone, SMS, or LINE",
       s4t: "Upfront Quote",
@@ -997,9 +1001,10 @@
       rGwangalli: "Gimhae Airport ↔ Gwangalli",
       rHaeundae: "Gimhae Airport ↔ Haeundae",
       rGijang: "Gimhae Airport ↔ Gijang",
-      rOneWay: "One-way fixed rate · No night fee",
+      rOneWay: "One-way · No night fee",
+      fareAsk: "Ask Quote",
       won: "KRW",
-      airportNote: "※ Reference rates above are for up to 4 passengers & 3 suitcases (standard EV6). Please confirm large-van pricing in advance when booking.",
+      airportNote: "※ Exact fares are confirmed upfront when booking based on route, passengers, and luggage.",
       l1t: "Seoul & Metro",
       l1d: "Hospital round-trips, business travel, Incheon Airport links",
       l2t: "Gangwon & Central",
@@ -1044,7 +1049,7 @@
       chLineDesc: "Scan the QR code to message us your pickup, destination, flight number, and group size.",
       faqTitle: "FAQ",
       f1q: "Can I book late-night or early-morning airport pickups?",
-      f1a: "Yes. We operate 24/7 by advance reservation with no extra late-night surcharge on fixed airport routes.",
+      f1a: "Yes. We operate 24/7 by advance reservation with no extra late-night surcharge on airport pickups.",
       f2q: "When will I receive the exact fare?",
       f2a: "Send us your pickup, destination, date, passengers, and luggage count and we will confirm your fare upfront before departure.",
       f3q: "Do you handle round-trips and waiting time?",
