@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>착한대형택시 | 부산 출발 전국 장거리 · 김해공항 픽드랍 24시간 예약</title>
 <meta name="description" content="부산 착한대형택시(010-7434-0119). 수행기사 출신 기사의 24시간 예약 운행. 김해공항 픽드랍(심야 추가금 없음), 서울·수도권 병원 왕복, 전국 장거리, 가족여행·골프·VIP 의전.">
-<meta name="keywords" content="착한대형택시, 부산 대형택시, 부산 장거리택시, 김해공항 픽드랍, 김해공항 택시 예약, 부산 콜택시, 부산 VIP택시, 부산 스타리아택시, 010-7434-0119, 釜山金海機場接送">
+<meta name="keywords" content="착한대형택시, 부산 대형택시, 부산 장거리택시, 김해공항 픽드랍, 김해공항 택시 예약, 부산 콜택시, 부산 VIP택시, 부산 스타리아택시, 010-7434-0119, 釜山金海機場接送, 釜山大型タクシー, 金海空港送迎">
 <meta name="robots" content="index, follow">
 <meta name="author" content="착한대형택시 (부산 개인택시)">
 <meta name="theme-color" content="#0B1320">
@@ -48,7 +48,7 @@
     { "@type": "City", "name": "Busan" },
     { "@type": "Country", "name": "South Korea" }
   ],
-  "availableLanguage": ["Korean", "Chinese"],
+  "availableLanguage": ["Korean", "Chinese", "Japanese", "English"],
   "openingHours": "Mo-Su 00:00-23:59",
   "sameAs": [
     "https://blog.naver.com/bstaxi9425"
@@ -104,7 +104,9 @@
     display: flex; align-items: center; gap: 9px;
     font-family: "Do Hyeon", "Pretendard", sans-serif;
     font-size: 22px; letter-spacing: 0.01em; color: #FFFFFF; white-space: nowrap;
+    min-width: 0;
   }
+  .brand > [data-i18n="brand"] { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
   .brand-beacon {
     width: 30px; height: 16px; border-radius: 6px 6px 3px 3px;
     background: var(--gold); display: grid; place-items: center;
@@ -119,6 +121,7 @@
     background: rgba(255, 255, 255, 0.08);
     border: 1px solid var(--night-line);
     border-radius: 999px; padding: 3px; gap: 2px;
+    flex-shrink: 0;
   }
   .lang-btn {
     border: 0; background: transparent; color: rgba(255, 255, 255, 0.78);
@@ -126,6 +129,15 @@
     border-radius: 999px; cursor: pointer; white-space: nowrap;
   }
   .lang-btn.active { background: var(--gold); color: var(--night); }
+
+  /* Japanese: heavier fallback headings (Do Hyeon has no kana/kanji) and natural CJK line wrapping */
+  html[lang="ja"] .brand,
+  html[lang="ja"] .hero-title,
+  html[lang="ja"] .section-title,
+  html[lang="ja"] .footer-brand { font-weight: 700; }
+  html[lang="ja"] .hero-title { font-size: clamp(28px, 6.6vw, 48px); }
+  html[lang="ja"] [data-i18n],
+  html[lang="ja"] [data-i18n-html] { word-break: normal; }
 
   .hero {
     background:
@@ -315,6 +327,16 @@
   .bottom-cta-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1.25fr 1fr; gap: 10px; }
   .bottom-cta .btn-primary, .bottom-cta .btn-ghost { min-height: 48px; padding: 0 12px; font-size: 15px; }
 
+  @media (max-width: 520px) {
+    .topbar .wrap { padding: 0 10px; }
+    .topbar-inner { gap: 6px; }
+    .brand { font-size: 16px; gap: 5px; }
+    .brand-beacon { width: 24px; height: 14px; border-radius: 5px 5px 3px 3px; }
+    .brand-beacon span { font-size: 8px; }
+    .lang-switch { gap: 1px; padding: 2px; }
+    .lang-btn { font-size: 11px; padding: 6px 4px; min-height: 30px; }
+  }
+
   @media (min-width: 760px) {
     body { padding-bottom: 0; }
     .bottom-cta { display: none; }
@@ -340,6 +362,7 @@
     <nav class="lang-switch" aria-label="Language">
       <button type="button" class="lang-btn active" data-lang="ko">한국어</button>
       <button type="button" class="lang-btn" data-lang="zh">繁體中文</button>
+      <button type="button" class="lang-btn" data-lang="ja">日本語</button>
       <button type="button" class="lang-btn" data-lang="en">EN</button>
     </nav>
   </div>
@@ -548,11 +571,11 @@
       <div class="form-grid">
         <div class="field">
           <label for="q-from" data-i18n="lblFrom">출발지</label>
-          <input id="q-from" type="text" placeholder="예: 김해공항 국제선 / 부산진구 연지동">
+          <input id="q-from" type="text" placeholder="예: 김해공항 국제선 / 부산진구 연지동" data-i18n-placeholder="phFrom">
         </div>
         <div class="field">
           <label for="q-to" data-i18n="lblTo">도착지</label>
-          <input id="q-to" type="text" placeholder="예: 해운대 LCT / 서울 삼성병원">
+          <input id="q-to" type="text" placeholder="예: 해운대 LCT / 서울 삼성병원" data-i18n-placeholder="phTo">
         </div>
         <div class="field">
           <label for="q-date" data-i18n="lblDate">탑승 날짜</label>
@@ -592,7 +615,7 @@
         </div>
         <div class="field">
           <label for="q-note" data-i18n="lblNote">항공편 · 요청사항 (선택)</label>
-          <input id="q-note" type="text" placeholder="예: ZE0977 도착 / 카시트 문의">
+          <input id="q-note" type="text" placeholder="예: ZE0977 도착 / 카시트 문의" data-i18n-placeholder="phNote">
         </div>
       </div>
 
@@ -755,6 +778,9 @@
       optRound: "왕복",
       optCharter: "시간 대절 / 투어",
       lblNote: "항공편 · 요청사항 (선택)",
+      phFrom: "예: 김해공항 국제선 / 부산진구 연지동",
+      phTo: "예: 해운대 LCT / 서울 삼성병원",
+      phNote: "예: ZE0977 도착 / 카시트 문의",
       btnSms: "문자(SMS)로 바로 보내기",
       btnCopy: "예약 문구 복사",
       btnCallDirect: "바로 전화 상담",
@@ -835,6 +861,9 @@
       optRound: "往返",
       optCharter: "包車旅遊",
       lblNote: "航班編號・備註（選填）",
+      phFrom: "例：金海機場國際線 / 釜山鎮區蓮池洞",
+      phTo: "例：海雲台 LCT / 首爾三星醫院",
+      phNote: "例：ZE0977 抵達 / 兒童安全座椅詢問",
       btnSms: "用簡訊(SMS)傳送",
       btnCopy: "複製預約訊息",
       btnCallDirect: "直接撥打電話",
@@ -857,6 +886,89 @@
       footerInfo: "釜山個人計程車 · Busan OK Taxi · 24小時預約制",
       barCall: "電話預約",
       barQuote: "填寫報價"
+    },
+    ja: {
+      brand: "親切大型タクシー",
+      heroTitle: "ゆったり快適、誠実に。<br>釜山発 <em>親切大型タクシー</em>",
+      heroSub: "役員専属ドライバー出身の運転手が、24時間安全にご案内します。金海空港の送迎から家族旅行・ゴルフ・全国への長距離移動まで、事前予約で快適にご移動いただけます。",
+      ctaCall: "電話予約 · 010-7434-0119",
+      ctaQuote: "かんたん見積り依頼",
+      meta1: "24時間 事前予約制",
+      meta2: "深夜・早朝の割増なし",
+      meta3: "釜山の正式な個人タクシー免許",
+      cardCaption: "24時間 予約受付",
+      s1t: "役員専属ドライバー出身",
+      s1d: "正確な時間と、穏やかで安全な送迎運転",
+      s2t: "深夜・早朝も割増なし",
+      s2d: "金海空港送迎は固定料金、時間帯による追加料金なし",
+      s3t: "24時間 事前予約",
+      s3d: "電話・SMS・LINEで日程と料金をかんたん確認",
+      s4t: "明瞭な事前見積り",
+      s4d: "出発地・到着地・人数・荷物に合わせて事前にご案内",
+      svcTitle: "運行サービス・料金のご案内",
+      svcDesc: "ご利用のタイプをタップしてご確認ください。",
+      tabAirport: "金海空港送迎",
+      tabLong: "全国長距離",
+      tabVip: "家族旅行・VIP送迎",
+      rSeomyeon: "金海空港 ↔ 西面",
+      rGwangalli: "金海空港 ↔ 広安里",
+      rHaeundae: "金海空港 ↔ 海雲台",
+      rGijang: "金海空港 ↔ 機張",
+      rOneWay: "片道定額・深夜割増なし",
+      won: "ウォン",
+      airportNote: "※ 上記は基本車両（最大4名・スーツケース3個）の片道参考料金です。大型車両の手配や人数・荷物が多い場合は、ご予約時により正確な料金をご案内いたします。",
+      l1t: "ソウル・首都圏",
+      l1d: "病院の通院往復、出張、家族の移動、仁川空港への送迎",
+      l2t: "江原・中部圏",
+      l2d: "江原ランド、安城、忠清・全羅など全国の長距離移動",
+      l3t: "大邱・慶北圏",
+      l3d: "大邱、亀尾・漆谷、慶州、浦項への日帰り・往復",
+      longNote: "※ 長距離の料金と所要時間は、出発地・到着地・時間帯・通行料・待機の有無により異なります。下の「かんたん見積り依頼」にご入力のうえお送りいただければ、迅速にご案内いたします。",
+      v1t: "釜山近郊ツアー",
+      v1d: "海雲台・広安里・機張・太宗台など、ご希望のコースに合わせてご案内",
+      v2t: "家族・ゴルフ",
+      v2d: "ベビーカー、ゴルフバッグ、大型スーツケースも快適に積み下ろしをお手伝い",
+      v3t: "ビジネス送迎",
+      v3d: "役員専属ドライバー出身による、清潔で静かなオーダーメイド送迎",
+      vipNote: "※ 現在はEV6（安全オプション フル装備）で運行しております。大型7人乗り車両（スターリア）の追加投入については、配車時に事前にご案内いたします。",
+      quoteTitle: "かんたん見積り・予約メッセージ作成",
+      quoteDesc: "下の項目をご入力のうえ、「SMSで直接送信」または「予約メッセージをコピー」をタップしてください。",
+      lblFrom: "出発地",
+      lblTo: "到着地",
+      lblDate: "ご乗車日",
+      lblTime: "ご乗車時間",
+      lblPax: "ご乗車人数",
+      lblBags: "スーツケース / 荷物",
+      lblTrip: "ご利用区分",
+      optOneWay: "片道",
+      optRound: "往復",
+      optCharter: "時間貸切 / ツアー",
+      lblNote: "航空便・ご要望（任意）",
+      phFrom: "例：金海空港 国際線 / 釜山鎮区 蓮池洞",
+      phTo: "例：海雲台 LCT / ソウル サムスン病院",
+      phNote: "例：ZE0977 到着 / チャイルドシート希望",
+      btnSms: "SMSで直接送信",
+      btnCopy: "予約メッセージをコピー",
+      btnCallDirect: "すぐに電話相談",
+      copied: "コピーしました！SMS・KakaoTalk・LINEに貼り付けて送信してください。",
+      contactTitle: "予約・連絡先のご案内",
+      contactDesc: "お電話・ブログの運行記録・海外のお客様向けLINEなど、ご都合のよい方法でお問い合わせください。",
+      chPhoneTitle: "24時間 電話・SMS予約",
+      chPhoneBtn: "電話する",
+      chBlogTitle: "Naverブログ 運行記録",
+      chBlogBtn: "記録を見る",
+      chLineTitle: "LINE予約（海外・日本のお客様）",
+      chLineDesc: "QRコードを読み取り、LINEで出発地・到着地・航空便名・人数をお送りいただければ、迅速にご返信いたします。",
+      faqTitle: "よくあるご質問",
+      f1q: "深夜や早朝でも予約できますか？",
+      f1a: "はい、24時間の事前予約制で運行しております。金海空港送迎の固定料金区間では、深夜・早朝の追加料金はございません。",
+      f2q: "料金はいつ、どのように確認できますか？",
+      f2a: "電話・SMS・LINEで出発地・到着地・日時・人数・荷物の数をお知らせいただければ、出発前に正確な料金と所要時間をご案内いたします。",
+      f3q: "ソウルなど地方の病院への往復や、待機を含む運行も可能ですか？",
+      f3a: "はい。釜山からソウル・首都圏の大病院への往復、江原ランドや全国への長距離の日帰り往復・待機日程など、ご希望に合わせて調整いたします。",
+      footerInfo: "釜山個人タクシー · 釜山長距離OKコールタクシー · 24時間予約運行",
+      barCall: "電話で予約する",
+      barQuote: "見積りを送る"
     },
     en: {
       brand: "Good Jumbo Taxi",
@@ -915,6 +1027,9 @@
       optRound: "Round-trip",
       optCharter: "Charter / Tour",
       lblNote: "Flight No. / Requests (optional)",
+      phFrom: "e.g. Gimhae Airport Int'l Terminal / Yeonji-dong, Busanjin-gu",
+      phTo: "e.g. Haeundae LCT / Samsung Medical Center, Seoul",
+      phNote: "e.g. ZE0977 arrival / child seat request",
       btnSms: "Send via SMS",
       btnCopy: "Copy Message",
       btnCallDirect: "Call Directly",
@@ -954,10 +1069,10 @@
   }
 
   function updatePreview() {
-    const from = $("#q-from").value.trim() || (currentLang === "ko" ? "(출발지 입력)" : currentLang === "zh" ? "(出發地)" : "(Pickup)");
-    const to = $("#q-to").value.trim() || (currentLang === "ko" ? "(도착지 입력)" : currentLang === "zh" ? "(目的地)" : "(Destination)");
+    const from = $("#q-from").value.trim() || (currentLang === "ko" ? "(출발지 입력)" : currentLang === "zh" ? "(出發地)" : currentLang === "ja" ? "(出発地を入力)" : "(Pickup)");
+    const to = $("#q-to").value.trim() || (currentLang === "ko" ? "(도착지 입력)" : currentLang === "zh" ? "(目的地)" : currentLang === "ja" ? "(到着地を入力)" : "(Destination)");
     const date = $("#q-date").value || "-";
-    const time = $("#q-time").value || (currentLang === "ko" ? "협의" : currentLang === "zh" ? "時間另議" : "TBD");
+    const time = $("#q-time").value || (currentLang === "ko" ? "협의" : currentLang === "zh" ? "時間另議" : currentLang === "ja" ? "応相談" : "TBD");
     const trip = $("#q-trip").value;
     const note = $("#q-note").value.trim();
 
@@ -968,6 +1083,10 @@
     } else if (currentLang === "zh") {
       text = `[善良大型計程車 預約報價]\n• 出發地: ${from}\n• 目的地: ${to}\n• 日期時間: ${date} ${time}\n• 類型: ${trip}\n• 人數/行李: ${state.pax}人 / ${state.bags}件`;
       if (note) text += `\n• 備註: ${note}`;
+    } else if (currentLang === "ja") {
+      const tripJa = { "편도": "片道（편도）", "왕복": "往復（왕복）", "시간 대절 / 투어": "時間貸切・ツアー（시간 대절 / 투어）" }[trip] || trip;
+      text = `[親切大型タクシー 予約・見積り]\n• 出発: ${from}\n• 到着: ${to}\n• 日時: ${date} ${time}\n• 区分: ${tripJa}\n• 人数/荷物: ${state.pax}名 / スーツケース${state.bags}個`;
+      if (note) text += `\n• 備考: ${note}`;
     } else {
       text = `[Good Jumbo Taxi Booking Inquiry]\n• From: ${from}\n• To: ${to}\n• When: ${date} ${time}\n• Type: ${trip}\n• Group/Bags: ${state.pax} pax / ${state.bags} bags`;
       if (note) text += `\n• Note: ${note}`;
@@ -982,6 +1101,7 @@
     const dict = I18N[lang];
     $$("[data-i18n]").forEach((el) => { const k = el.getAttribute("data-i18n"); if (dict[k]) el.textContent = dict[k]; });
     $$("[data-i18n-html]").forEach((el) => { const k = el.getAttribute("data-i18n-html"); if (dict[k]) el.innerHTML = dict[k]; });
+    $$("[data-i18n-placeholder]").forEach((el) => { const k = el.getAttribute("data-i18n-placeholder"); if (dict[k]) el.placeholder = dict[k]; });
     $$(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
     updatePreview();
   }
