@@ -583,7 +583,7 @@
             <span data-i18n="v3d">安靜整潔、重視時間的專屬司機服務</span>
           </div>
         </div>
-        <div class="notice-box" data-i18n="vipNote">※ 目前使用 EV6（完整安全配備）營運，大型七人座車輛請於預約時確認檔期。</div>
+        <div class="notice-box" data-i18n="vipNote">※ 目前使用 EV6（完整安全配備）營運，大型七人座車輛（最多可乘 6 人）請於預約時確認檔期。</div>
       </div>
     </div>
   </div>
@@ -780,7 +780,7 @@
       v2d: "유모차, 골프백, 대형 캐리어도 편안하게 상·하차 지원",
       v3t: "비즈니스 의전",
       v3d: "수행기사 출신 기사의 깔끔하고 조용한 맞춤형 이동",
-      vipNote: "※ 현재 EV6(안전옵션 풀장착) 차량으로 운행 중이며, 스타리아 대형 7인승 추가 투입 일정은 배차 시 미리 안내해 드립니다.",
+      vipNote: "※ 현재 EV6(안전옵션 풀장착) 차량으로 운행 중이며, 스타리아 대형 7인승(최대 6인 탑승) 추가 투입 일정은 배차 시 미리 안내해 드립니다.",
       quoteTitle: "간편 견적 · 예약 문자 보내기",
       quoteDesc: "아래 항목을 채우고 문자 보내기 또는 복사를 눌러 주세요.",
       lblFrom: "출발지",
@@ -862,7 +862,7 @@
       v2d: "協助上下嬰兒車、球袋與大型行李箱",
       v3t: "商務專屬接送",
       v3d: "安靜整潔、重視時間的專屬司機服務",
-      vipNote: "※ 目前使用 EV6（完整安全配備）營運，大型七人座車輛請於預約時確認檔期。",
+      vipNote: "※ 目前使用 EV6（完整安全配備）營運，大型七人座車輛（最多可乘 6 人）請於預約時確認檔期。",
       quoteTitle: "產生預約・報價訊息",
       quoteDesc: "填寫以下資訊，即可傳送簡訊或複製貼上至 LINE。",
       lblFrom: "出發地",
@@ -944,7 +944,7 @@
       v2d: "ベビーカー、ゴルフバッグ、大型スーツケースも快適に積み下ろしをお手伝い",
       v3t: "ビジネス送迎",
       v3d: "役員専属ドライバー出身による、清潔で静かなオーダーメイド送迎",
-      vipNote: "※ 現在はEV6（安全オプション フル装備）で運行しております。大型7人乗り車両（スターリア）の追加投入については、配車時に事前にご案内いたします。",
+      vipNote: "※ 現在はEV6（安全オプション フル装備）で運行しております。大型7人乗り車両（スターリア・最大6名様ご乗車）の追加投入については、配車時に事前にご案内いたします。",
       quoteTitle: "かんたん見積り・予約メッセージ作成",
       quoteDesc: "下の項目をご入力のうえ、「SMSで直接送信」または「予約メッセージをコピー」をタップしてください。",
       lblFrom: "出発地",
@@ -1026,7 +1026,7 @@
       v2d: "Friendly loading help for strollers, golf bags & big luggage",
       v3t: "Business Chauffeur",
       v3d: "Clean, quiet, punctual executive transport",
-      vipNote: "※ Currently operating an EV6 with full safety options. Ask us about 7-seater jumbo van availability when booking.",
+      vipNote: "※ Currently operating an EV6 with full safety options. Ask us about the 7-seater jumbo van (up to 6 passengers) availability when booking.",
       quoteTitle: "Reservation Message Builder",
       quoteDesc: "Fill in your trip details to send an SMS directly or copy for KakaoTalk / LINE.",
       lblFrom: "Pickup",
@@ -1126,7 +1126,7 @@
   $$("[data-step]").forEach((btn) => btn.addEventListener("click", () => {
     const key = btn.dataset.step;
     const delta = Number(btn.dataset.delta);
-    state[key] = Math.max(key === "pax" ? 1 : 0, Math.min(key === "pax" ? 11 : 12, state[key] + delta));
+    state[key] = Math.max(key === "pax" ? 1 : 0, Math.min(key === "pax" ? 6 : 12, state[key] + delta));
     $(`#q-${key}`).textContent = String(state[key]);
     updatePreview();
   }));
