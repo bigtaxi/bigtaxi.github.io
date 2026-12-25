@@ -170,7 +170,7 @@
   .hero-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); display: inline-block; }
   /* ---------- Hero brand signboard ---------- */
   .signboard {
-    --sb-size: clamp(44px, 13.2vw, 74px);
+    --sb-size: clamp(44px, 15.4vw, 78px);
     position: relative; isolation: isolate;
     margin: 0 0 16px; display: flex; flex-direction: column; align-items: flex-start;
     font-weight: 400; line-height: 1; word-break: keep-all;
@@ -182,7 +182,7 @@
     filter: blur(16px);
   }
   .sb-top {
-    display: block; font-size: clamp(21px, 5.9vw, 34px); font-weight: 800; letter-spacing: 0.02em;
+    display: block; font-size: clamp(22px, 6.8vw, 30px); font-weight: 800; letter-spacing: 0.02em;
     color: #FFFFFF; line-height: 1.15; margin-bottom: clamp(2px, 0.8vw, 6px);
     text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); white-space: nowrap;
   }
@@ -217,11 +217,12 @@
     font-family: var(--num); font-size: clamp(12.5px, 3.1vw, 18px); font-weight: 700;
     letter-spacing: 0.22em; color: #F3EBB8; line-height: 1.2; white-space: nowrap;
   }
-  html[lang="zh-Hant"] .signboard { --sb-size: clamp(42px, 12.6vw, 72px); }
+  html[lang="zh-Hant"] .signboard { --sb-size: clamp(42px, 14.4vw, 76px); }
   html[lang="zh-Hant"] .sb-main, html[lang="ja"] .sb-main { font-family: var(--font); font-weight: 900; letter-spacing: -0.03em; }
-  html[lang="ja"] .signboard { --sb-size: clamp(36px, 11.6vw, 66px); }
-  html[lang="en"] .signboard { --sb-size: clamp(36px, 11.6vw, 66px); }
+  html[lang="ja"] .signboard { --sb-size: clamp(36px, 13vw, 70px); }
+  html[lang="en"] .signboard { --sb-size: clamp(36px, 13vw, 70px); }
   html[lang="en"] .sb-main { font-family: var(--num); font-weight: 800; letter-spacing: 0.005em; }
+  html[lang="en"] .sb-top { letter-spacing: 0.01em; }
   html[lang="en"] .sb-sub { letter-spacing: 0.16em; }
   .hero-title {
     margin: 0 0 12px; font-size: clamp(19px, 4.9vw, 28px); line-height: 1.28;
@@ -483,10 +484,11 @@
     body { padding-bottom: 0; }
     .bottom-cta { display: none; }
     .hero { padding: 56px 0 52px; }
-    .signboard { --sb-size: clamp(60px, 7.8vw, 92px); }
-    html[lang="zh-Hant"] .signboard { --sb-size: clamp(56px, 7.2vw, 84px); }
+    .signboard { --sb-size: clamp(60px, 8.4vw, 102px); }
+    html[lang="zh-Hant"] .signboard { --sb-size: clamp(56px, 7.6vw, 90px); }
     html[lang="ja"] .signboard, html[lang="en"] .signboard { --sb-size: clamp(48px, 6.4vw, 80px); }
     .sb-top { font-size: 34px; }
+    html[lang="en"] .sb-top { font-size: clamp(20px, 2.8vw, 30px); }
     .sb-sub { font-size: 17px; }
     .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 34px; }
     .strength-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
