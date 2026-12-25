@@ -10,6 +10,11 @@
 <meta name="author" content="부산 장거리 OK콜택시">
 <meta name="theme-color" content="#101319">
 <link rel="canonical" href="https://bigtaxi.github.io/oktaxi/">
+<link rel="alternate" hreflang="ko" href="https://bigtaxi.github.io/oktaxi/">
+<link rel="alternate" hreflang="zh-Hant" href="https://bigtaxi.github.io/oktaxi/zh/">
+<link rel="alternate" hreflang="ja" href="https://bigtaxi.github.io/oktaxi/ja/">
+<link rel="alternate" hreflang="en" href="https://bigtaxi.github.io/oktaxi/en/">
+<link rel="alternate" hreflang="x-default" href="https://bigtaxi.github.io/oktaxi/">
 
 <!-- Open Graph -->
 <meta property="og:type" content="website">
@@ -650,12 +655,12 @@
       <a href="#quote" data-i18n="navQuote">간편 견적</a>
       <a href="#contact" data-i18n="navContact">예약 문의</a>
     </nav>
-    <div class="lang-switch" role="group" aria-label="Language">
-      <button type="button" class="lang-btn active" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
-      <button type="button" class="lang-btn" data-lang="zh" lang="zh-Hant" aria-pressed="false">繁體中文</button>
-      <button type="button" class="lang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
-      <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
-    </div>
+    <nav class="lang-switch" role="group" aria-label="Language">
+      <a class="lang-btn active" href="./" hreflang="ko" lang="ko" aria-current="page">한국어</a>
+      <a class="lang-btn" href="zh/" hreflang="zh-Hant" lang="zh-Hant">繁體中文</a>
+      <a class="lang-btn" href="ja/" hreflang="ja" lang="ja">日本語</a>
+      <a class="lang-btn" href="en/" hreflang="en" lang="en">EN</a>
+    </nav>
   </div>
 </header>
 
@@ -1840,7 +1845,7 @@ function applyLang(lang) {
   updatePreview();
 }
 
-$$(".lang-btn").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
+$$("button.lang-btn[data-lang]").forEach((btn) => btn.addEventListener("click", () => applyLang(btn.dataset.lang)));
 
 function activateTab(id) {
   const btn = document.querySelector(`.tab-btn[data-tab="${id}"]`);
