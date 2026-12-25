@@ -533,63 +533,7 @@
   }
   .slider-dot.active::before { width: 24px; background: var(--mint); }
 
-  /* ---------- Hamburger & full menu drawer ---------- */
-  .menu-btn {
-    position: relative; flex-shrink: 0; width: 42px; height: 42px; padding: 0;
-    border-radius: 12px; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2);
-    color: #FFFFFF; cursor: pointer; display: inline-block;
-  }
-  .menu-btn span { position: absolute; left: 11px; right: 11px; height: 2px; border-radius: 2px; background: currentColor; }
-  .menu-btn span:nth-child(1) { top: 13px; }
-  .menu-btn span:nth-child(2) { top: 20px; }
-  .menu-btn span:nth-child(3) { top: 27px; }
-  .menu-btn:hover, .menu-btn:active { background: rgba(255, 255, 255, 0.16); }
-  .menu-btn:focus-visible, .drawer-close:focus-visible, .slider-arrow:focus-visible, .drawer-link:focus-visible, .to-top:focus-visible, .lang-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
-
-  .drawer-backdrop {
-    position: fixed; inset: 0; z-index: 70; background: rgba(2, 10, 20, 0.62);
-    backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
-    opacity: 0; pointer-events: none; transition: opacity 0.25s ease;
-  }
-  .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
-  .drawer {
-    position: fixed; top: 0; right: 0; bottom: 0; z-index: 80; width: min(360px, 88vw); max-width: 100%;
-    display: flex; flex-direction: column;
-    background: linear-gradient(180deg, #071B30 0%, #05131F 100%); color: #FFFFFF;
-    border-left: 1px solid rgba(255, 255, 255, 0.1); box-shadow: -18px 0 50px rgba(0, 0, 0, 0.4);
-    overflow-y: auto; overscroll-behavior: contain;
-    transform: translateX(105%); visibility: hidden;
-    transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.26, 1), visibility 0s linear 0.3s;
-    padding: calc(12px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom));
-  }
-  .drawer.open { transform: translateX(0); visibility: visible; transition: transform 0.3s cubic-bezier(0.22, 0.8, 0.26, 1), visibility 0s; }
-  .drawer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 2px 16px 14px 20px; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
-  .drawer-brand { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
-  .drawer-brand > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .drawer-close {
-    flex-shrink: 0; width: 42px; height: 42px; padding: 0; border-radius: 12px;
-    background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.2); color: #FFFFFF;
-    display: grid; place-items: center; cursor: pointer;
-  }
-  .drawer-close:hover { background: rgba(255, 255, 255, 0.16); }
-  .drawer-group { display: block; padding: 16px 20px 6px; font-size: 11.5px; font-weight: 800; letter-spacing: 0.12em; color: var(--mint); }
-  .drawer-link {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    min-height: 52px; padding: 0 20px; font-size: 16px; font-weight: 700; color: #FFFFFF;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-  }
-  .drawer-link > span { min-width: 0; }
-  .drawer-link:hover { background: rgba(255, 255, 255, 0.05); color: var(--mint); }
-  .drawer-link:active { background: rgba(22, 224, 176, 0.12); }
-  .drawer-link .arw { flex-shrink: 0; color: rgba(255, 255, 255, 0.42); }
-  .drawer-link:hover .arw { color: var(--mint); }
-  .drawer-link.call { color: var(--mint); }
-  .drawer-link.call strong { font-family: var(--num); font-size: 21px; font-weight: 800; letter-spacing: 0.03em; white-space: nowrap; }
-  .drawer-lang { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 20px 4px; }
-  .drawer-lang .lang-btn { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.2); padding: 8px 13px; min-height: 38px; font-size: 13px; }
-  .drawer-lang .lang-btn.active { background: var(--mint); border-color: var(--mint); color: var(--navy); }
-  .drawer-foot { margin-top: auto; padding: 16px 20px 0; font-size: 12.5px; color: rgba(255, 255, 255, 0.55); }
-  html.menu-open, body.menu-open { overflow: hidden; }
+  .slider-arrow:focus-visible, .to-top:focus-visible, .lang-btn:focus-visible { outline: 2px solid var(--mint); outline-offset: 2px; }
 
   /* ---------- Scroll to top ---------- */
   .to-top {
@@ -606,11 +550,6 @@
 
   @media (max-width: 640px) {
     .brand { flex: 1 1 auto; order: 1; }
-    .menu-btn { order: 2; width: 40px; height: 40px; }
-    .menu-btn span { left: 10px; right: 10px; }
-    .menu-btn span:nth-child(1) { top: 12px; }
-    .menu-btn span:nth-child(2) { top: 19px; }
-    .menu-btn span:nth-child(3) { top: 26px; }
     .lang-switch { order: 3; flex-basis: 100%; width: 100%; margin-left: 0; justify-content: center; }
     #gallery-slider { scroll-margin-top: 122px; }
   }
@@ -641,42 +580,8 @@
       <button type="button" class="lang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
       <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
     </div>
-    <button type="button" class="menu-btn" id="menu-btn" aria-label="메뉴 열기" data-i18n-aria="menuOpen" aria-controls="drawer" aria-expanded="false">
-      <span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span>
-    </button>
   </div>
 </header>
-
-<div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" inert>
-  <div class="drawer-head">
-    <span class="drawer-brand" id="drawer-title"><span class="brand-badge" aria-hidden="true">EV6</span><span data-i18n="brand">부산 장거리 OK콜택시</span></span>
-    <button type="button" class="drawer-close" id="drawer-close" aria-label="메뉴 닫기" data-i18n-aria="menuClose">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
-    </button>
-  </div>
-  <nav class="drawer-nav" aria-label="전체 메뉴" data-i18n-aria="menuAria">
-    <span class="drawer-group" data-i18n="menuGroupSvc">운행 서비스</span>
-    <a class="drawer-link" href="#services" data-tab-target="airport"><span data-i18n="mAirport">공항 픽드랍</span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a class="drawer-link" href="#services" data-tab-target="long"><span data-i18n="mLong">장거리 택시</span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a class="drawer-link" href="#services" data-tab-target="custom"><span data-i18n="mCustom">맞춤·예약 운행</span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <span class="drawer-group" data-i18n="menuGroupInfo">예약 · 안내</span>
-    <a class="drawer-link" href="#quote"><span data-i18n="mQuote">간편 견적 · 예약</span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a class="drawer-link" href="#gallery-slider"><span data-i18n="mGallery">실제 운행 사진</span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a class="drawer-link" href="#faq"><span data-i18n="mFaq">자주 묻는 질문</span><svg class="arw" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></a>
-    <a class="drawer-link" href="https://blog.naver.com/bstaxi9425" target="_blank" rel="noopener"><span data-i18n="mBlog">네이버 블로그 운행 후기</span><svg class="arw" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M20 4 10 14M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg></a>
-  </nav>
-  <span class="drawer-group" data-i18n="menuGroupLang">언어</span>
-  <div class="drawer-lang" role="group" aria-label="Language">
-    <button type="button" class="lang-btn active" data-lang="ko" lang="ko" aria-pressed="true">한국어</button>
-    <button type="button" class="lang-btn" data-lang="zh" lang="zh-Hant" aria-pressed="false">繁體中文</button>
-    <button type="button" class="lang-btn" data-lang="ja" lang="ja" aria-pressed="false">日本語</button>
-    <button type="button" class="lang-btn" data-lang="en" lang="en" aria-pressed="false">EN</button>
-  </div>
-  <div class="drawer-foot">
-    <a class="drawer-link call" href="tel:01074340119"><span data-i18n="mCall">전화 예약</span><strong>010-7434-0119</strong></a>
-  </div>
-</aside>
 
 <main>
 <section class="hero" id="hero">
@@ -1178,20 +1083,6 @@ const I18N = {
     "sl3h": "안전하고 친절하게 모십니다!",
     "sl4e": "공항 · 전국 예약",
     "sl4h": "심야 추가금 없이 편안하게!",
-    "menuOpen": "메뉴 열기",
-    "menuClose": "메뉴 닫기",
-    "menuAria": "전체 메뉴",
-    "menuGroupSvc": "운행 서비스",
-    "menuGroupInfo": "예약 · 안내",
-    "menuGroupLang": "언어",
-    "mAirport": "공항 픽드랍",
-    "mLong": "장거리 택시",
-    "mCustom": "맞춤·예약 운행",
-    "mQuote": "간편 견적 · 예약",
-    "mGallery": "실제 운행 사진",
-    "mFaq": "자주 묻는 질문",
-    "mBlog": "네이버 블로그 운행 후기",
-    "mCall": "전화 예약",
     "toTop": "맨 위로",
     "whyTitle": "OK콜택시를 선택하는 이유",
     "whyDesc": "EV6 전기차, 수행기사 출신 기사, 24시간 예약으로 편하게 이동하세요.",
@@ -1316,20 +1207,6 @@ const I18N = {
     "sl3h": "安全又親切為您接送！",
     "sl4e": "機場・全國預約",
     "sl4h": "深夜不加價，舒適出行！",
-    "menuOpen": "開啟選單",
-    "menuClose": "關閉選單",
-    "menuAria": "主選單",
-    "menuGroupSvc": "服務項目",
-    "menuGroupInfo": "預約・資訊",
-    "menuGroupLang": "語言",
-    "mAirport": "機場接送",
-    "mLong": "長途計程車",
-    "mCustom": "客製・預約包車",
-    "mQuote": "快速報價・預約",
-    "mGallery": "實際運行照片",
-    "mFaq": "常見問題",
-    "mBlog": "Naver 部落格 乘車記錄",
-    "mCall": "電話預約",
     "toTop": "回到頂端",
     "whyTitle": "為什麼選擇 OK Call 計程車",
     "whyDesc": "EV6 電動車、隨行司機出身與 24 小時預約，讓您輕鬆移動。",
@@ -1454,20 +1331,6 @@ const I18N = {
     "sl3h": "安全・丁寧にご案内します！",
     "sl4e": "空港・全国予約",
     "sl4h": "深夜割増なしで快適に！",
-    "menuOpen": "メニューを開く",
-    "menuClose": "メニューを閉じる",
-    "menuAria": "メインメニュー",
-    "menuGroupSvc": "運行サービス",
-    "menuGroupInfo": "予約・ご案内",
-    "menuGroupLang": "言語",
-    "mAirport": "空港送迎",
-    "mLong": "長距離タクシー",
-    "mCustom": "オーダーメイド・予約運行",
-    "mQuote": "かんたん見積り・予約",
-    "mGallery": "実際の運行写真",
-    "mFaq": "よくあるご質問",
-    "mBlog": "NAVERブログ 運行レポート",
-    "mCall": "電話予約",
     "toTop": "ページ上部へ",
     "whyTitle": "OKコールタクシーが選ばれる理由",
     "whyDesc": "EV6 電気自動車、役員専属ドライバー出身、24時間予約で快適に移動。",
@@ -1592,20 +1455,6 @@ const I18N = {
     "sl3h": "Safe and friendly every trip!",
     "sl4e": "Airport & Nationwide",
     "sl4h": "No late-night fees — ride easy!",
-    "menuOpen": "Open menu",
-    "menuClose": "Close menu",
-    "menuAria": "Main menu",
-    "menuGroupSvc": "Services",
-    "menuGroupInfo": "Booking & Info",
-    "menuGroupLang": "Language",
-    "mAirport": "Airport Pickup",
-    "mLong": "Long-Distance Taxi",
-    "mCustom": "Custom & Reserved",
-    "mQuote": "Quick Quote & Booking",
-    "mGallery": "Real Trip Photos",
-    "mFaq": "FAQ",
-    "mBlog": "Naver Blog — Ride Stories",
-    "mCall": "Call to Book",
     "toTop": "Back to top",
     "whyTitle": "Why Busan OK Call Taxi",
     "whyDesc": "An EV6, a former executive chauffeur, and 24/7 booking for an easy ride.",
@@ -1911,66 +1760,6 @@ $("#btn-copy").addEventListener("click", async () => {
 
 $$(".faq-q").forEach((btn) => btn.addEventListener("click", () => btn.parentElement.classList.toggle("open")));
 
-/* ---------- Full menu drawer ---------- */
-const drawer = $("#drawer"), drawerBackdrop = $("#drawer-backdrop"), menuBtn = $("#menu-btn"), drawerClose = $("#drawer-close");
-let drawerReturnFocus = null;
-function isDrawerOpen() { return drawer.classList.contains("open"); }
-function openDrawer() {
-  if (isDrawerOpen()) return;
-  drawerReturnFocus = document.activeElement;
-  drawer.classList.add("open");
-  drawerBackdrop.classList.add("open");
-  drawer.removeAttribute("inert");
-  drawer.setAttribute("aria-hidden", "false");
-  menuBtn.setAttribute("aria-expanded", "true");
-  document.documentElement.classList.add("menu-open");
-  document.body.classList.add("menu-open");
-  pauseSlider();
-  requestAnimationFrame(() => drawerClose.focus({ preventScroll: true }));
-}
-function closeDrawer() {
-  if (!isDrawerOpen()) return;
-  drawer.classList.remove("open");
-  drawerBackdrop.classList.remove("open");
-  drawer.setAttribute("inert", "");
-  drawer.setAttribute("aria-hidden", "true");
-  menuBtn.setAttribute("aria-expanded", "false");
-  document.documentElement.classList.remove("menu-open");
-  document.body.classList.remove("menu-open");
-  resumeSlider();
-  if (drawerReturnFocus && typeof drawerReturnFocus.focus === "function") {
-    drawerReturnFocus.focus({ preventScroll: true });
-  }
-  drawerReturnFocus = null;
-}
-menuBtn.addEventListener("click", openDrawer);
-drawerClose.addEventListener("click", closeDrawer);
-drawerBackdrop.addEventListener("click", closeDrawer);
-document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape" && isDrawerOpen()) { closeDrawer(); return; }
-  if (e.key === "Tab" && isDrawerOpen()) {
-    const items = Array.from(drawer.querySelectorAll('a[href], button:not([disabled])'));
-    if (!items.length) return;
-    const first = items[0], last = items[items.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  }
-});
-drawer.querySelectorAll("a[href]").forEach((a) => {
-  a.addEventListener("click", (e) => {
-    const href = a.getAttribute("href") || "";
-    if (!href.startsWith("#")) { closeDrawer(); return; }
-    e.preventDefault();
-    const tab = a.dataset.tabTarget;
-    const target = document.getElementById(href.slice(1));
-    closeDrawer();
-    if (tab) activateTab(tab);
-    if (target) {
-      window.setTimeout(() => target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" }), 70);
-    }
-  });
-});
-
 /* ---------- Photo slider ---------- */
 const track = $("#slider-track");
 const slides = $$(".slide");
@@ -2008,7 +1797,7 @@ function startSliderAuto() {
   stopSliderAuto();
   if (sliderPaused || reduceMotion || slides.length < 2) return;
   sliderTimer = setInterval(() => {
-    if (document.hidden || isDrawerOpen()) return;
+    if (document.hidden) return;
     goToSlide(sliderIndex + 1, true);
   }, 4500);
 }
