@@ -417,8 +417,8 @@
     background: var(--yellow); color: var(--yellow-ink);
     font-size: 14px; font-weight: 800; white-space: nowrap; flex-shrink: 0;
   }
+  .qr-grid { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; min-width: 0; }
   .line-card {
-    grid-column: 1 / -1;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 16px 18px; display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow);
     min-width: 0; max-width: 100%;
@@ -430,7 +430,10 @@
   }
   .line-qr-frame img { width: 100%; height: 100%; object-fit: contain; display: block; border-radius: 8px; }
   .line-card strong { display: block; font-size: 16px; font-weight: 800; color: var(--text); margin-bottom: 4px; word-break: keep-all; }
-  .line-card p { margin: 0; font-size: 13.5px; color: var(--text-sub); word-break: keep-all; }
+  .line-card p { margin: 0; font-size: 13.5px; color: var(--text-sub); word-break: keep-all; overflow-wrap: anywhere; }
+  .line-card p.qr-scan { display: inline-block; margin: 0 0 6px; padding: 2px 9px; border-radius: 999px; background: var(--yellow-soft); color: var(--yellow); font-size: 12px; font-weight: 800; letter-spacing: 0.02em; }
+  .line-card p.qr-id { margin: 0 0 6px; font-size: 13px; font-weight: 700; color: var(--text); letter-spacing: 0.01em; }
+  .line-card p.qr-id b { font-weight: 800; padding: 1px 6px; border-radius: 5px; background: var(--yellow-soft); color: var(--yellow); }
 
   /* ---------- FAQ ---------- */
   .faq-list { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
@@ -498,6 +501,9 @@
     .quote-card { padding: 30px 28px; }
     .quote-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .qr-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .line-card { flex-direction: column; text-align: center; gap: 12px; }
+    .line-card .line-qr-frame { align-self: center; width: 124px; height: 124px; }
     .section { padding: 44px 0; }
     .section-tight { padding: 26px 0 44px; }
   }
@@ -850,7 +856,7 @@
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.4 2"/></svg>
         </div>
         <strong data-i18n="s3t">24시간 예약·운행</strong>
-        <p data-i18n="s3d">전화·문자·LINE으로 언제든 예약 접수</p>
+        <p data-i18n="s3d">전화·문자·카카오톡·LINE·위챗으로 언제든 예약 접수</p>
       </div>
       <div class="strength-item">
         <div class="strength-icon" aria-hidden="true">
@@ -1027,7 +1033,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2 class="section-title" data-i18n="contactTitle">예약 · 후기 채널</h2>
-      <p class="section-desc" data-i18n="contactDesc">전화·문자·LINE으로 24시간 문의하시면 빠르게 안내해 드립니다.</p>
+      <p class="section-desc" data-i18n="contactDesc">전화·문자·카카오톡·LINE·위챗으로 24시간 문의하시면 빠르게 안내해 드립니다.</p>
     </div>
 
     <div class="contact-grid">
@@ -1055,13 +1061,39 @@
         <span class="channel-badge" data-i18n="chBlogBtn">블로그 보기</span>
       </a>
 
-      <div class="line-card">
-        <div class="line-qr-frame">
-          <img src="../line-qr.jpg" alt="부산 장거리 OK콜택시 LINE 예약 QR 코드" data-i18n-alt="lineAlt" width="108" height="108" loading="lazy">
+      <div class="qr-grid">
+        <div class="line-card">
+          <div class="line-qr-frame">
+            <img src="../kakao-qr.jpg" alt="부산 장거리 OK콜택시 카카오톡 예약 QR 코드" data-i18n-alt="kakaoAlt" width="108" height="108" loading="lazy">
+          </div>
+          <div>
+            <strong data-i18n="chKakaoTitle">카카오톡 예약 · 국내 고객</strong>
+            <p class="qr-scan" data-i18n="chKakaoScan">QR 스캔 · 친구 추가</p>
+            <p class="qr-id">ID: <b>bstaxi</b></p>
+            <p data-i18n="chKakaoDesc">QR 코드를 스캔하거나 카카오톡에서 ID bstaxi를 검색해 친구로 추가한 뒤 출발지·도착지·일시·인원을 보내주시면 빠르게 회신해 드립니다.</p>
+          </div>
         </div>
-        <div>
-          <strong data-i18n="chLineTitle">LINE 예약 · 해외 고객</strong>
-          <p data-i18n="chLineDesc">QR 코드를 스캔해 LINE으로 출발지·도착지·일시·인원을 보내주시면 빠르게 회신해 드립니다.</p>
+
+        <div class="line-card">
+          <div class="line-qr-frame">
+            <img src="../line-qr.jpg" alt="부산 장거리 OK콜택시 LINE 예약 QR 코드" data-i18n-alt="lineAlt" width="108" height="108" loading="lazy">
+          </div>
+          <div>
+            <strong data-i18n="chLineTitle">LINE 예약 · 해외 고객</strong>
+            <p class="qr-scan" data-i18n="chLineScan">QR 스캔 · 친구 추가</p>
+            <p data-i18n="chLineDesc">QR 코드를 스캔해 LINE으로 출발지·도착지·일시·인원을 보내주시면 빠르게 회신해 드립니다.</p>
+          </div>
+        </div>
+
+        <div class="line-card">
+          <div class="line-qr-frame">
+            <img src="../wechat-qr.jpg" alt="부산 장거리 OK콜택시 위챗(WeChat) 예약 QR 코드" data-i18n-alt="wechatAlt" width="108" height="108" loading="lazy">
+          </div>
+          <div>
+            <strong data-i18n="chWechatTitle">위챗 (WeChat) 예약 · 중국 고객</strong>
+            <p class="qr-scan" data-i18n="chWechatScan">QR 스캔 · 친구 추가</p>
+            <p data-i18n="chWechatDesc">QR 코드를 스캔해 위챗 친구로 추가한 뒤 출발지·도착지·일시·인원을 보내주시면 빠르게 회신해 드립니다.</p>
+          </div>
         </div>
       </div>
     </div>
@@ -1079,7 +1111,7 @@
           <span data-i18n="f1q">요금은 어떻게 안내받나요?</span>
           <span class="plus" aria-hidden="true">+</span>
         </button>
-        <div class="faq-a" data-i18n="f1a">출발지·도착지·출발 일시·인원·짐 개수를 전화나 문자, LINE으로 보내주시면 예약 전에 미리 안내해 드립니다.</div>
+        <div class="faq-a" data-i18n="f1a">출발지·도착지·출발 일시·인원·짐 개수를 전화나 문자, 카카오톡, LINE, 위챗으로 보내주시면 예약 전에 미리 안내해 드립니다.</div>
       </div>
       <div class="faq-item">
         <button type="button" class="faq-q">
@@ -1172,7 +1204,7 @@ const I18N = {
     "s2t": "EV6 안전옵션 풀장착",
     "s2d": "조용하고 쾌적한 전기차 승차감",
     "s3t": "24시간 예약·운행",
-    "s3d": "전화·문자·LINE으로 언제든 예약 접수",
+    "s3d": "전화·문자·카카오톡·LINE·위챗으로 언제든 예약 접수",
     "s4t": "투명한 맞춤 견적",
     "s4d": "출발지·도착지·일시·인원·짐을 알려주시면 미리 안내해 드립니다",
     "svcTitle": "운행 서비스 안내",
@@ -1221,7 +1253,7 @@ const I18N = {
     "btnCopy": "문구 복사",
     "btnSms": "문자로 보내기",
     "btnCall": "전화 연결",
-    "copied": "복사되었습니다! 문자·카톡·LINE에 붙여넣어 보내주세요.",
+    "copied": "복사되었습니다! 문자·카카오톡·LINE·위챗에 붙여넣어 보내주세요.",
     "copyFail": "자동 복사가 되지 않았습니다. 선택된 문구를 길게 눌러 복사해 주세요.",
     "paxUnit": "명",
     "paxUnitPlural": "명",
@@ -1231,7 +1263,7 @@ const I18N = {
     "prevTo": "(도착지 입력)",
     "whenTbd": "일시 미정",
     "contactTitle": "예약 · 후기 채널",
-    "contactDesc": "전화·문자·LINE으로 24시간 문의하시면 빠르게 안내해 드립니다.",
+    "contactDesc": "전화·문자·카카오톡·LINE·위챗으로 24시간 문의하시면 빠르게 안내해 드립니다.",
     "chPhoneTitle": "24시간 전화 예약",
     "chPhoneBtn": "전화 연결",
     "chSmsTitle": "문자 예약",
@@ -1242,9 +1274,18 @@ const I18N = {
     "chLineTitle": "LINE 예약 · 해외 고객",
     "chLineDesc": "QR 코드를 스캔해 LINE으로 출발지·도착지·일시·인원을 보내주시면 빠르게 회신해 드립니다.",
     "lineAlt": "부산 장거리 OK콜택시 LINE 예약 QR 코드",
+    "chLineScan": "QR 스캔 · 친구 추가",
+    "chWechatTitle": "위챗 (WeChat) 예약 · 중국 고객",
+    "chWechatScan": "QR 스캔 · 친구 추가",
+    "chWechatDesc": "QR 코드를 스캔해 위챗 친구로 추가한 뒤 출발지·도착지·일시·인원을 보내주시면 빠르게 회신해 드립니다.",
+    "wechatAlt": "부산 장거리 OK콜택시 위챗(WeChat) 예약 QR 코드",
+    "chKakaoTitle": "카카오톡 예약 · 국내 고객",
+    "chKakaoScan": "QR 스캔 · 친구 추가",
+    "chKakaoDesc": "QR 코드를 스캔하거나 카카오톡에서 ID bstaxi를 검색해 친구로 추가한 뒤 출발지·도착지·일시·인원을 보내주시면 빠르게 회신해 드립니다.",
+    "kakaoAlt": "부산 장거리 OK콜택시 카카오톡 예약 QR 코드",
     "faqTitle": "자주 묻는 질문",
     "f1q": "요금은 어떻게 안내받나요?",
-    "f1a": "출발지·도착지·출발 일시·인원·짐 개수를 전화나 문자, LINE으로 보내주시면 예약 전에 미리 안내해 드립니다.",
+    "f1a": "출발지·도착지·출발 일시·인원·짐 개수를 전화나 문자, 카카오톡, LINE, 위챗으로 보내주시면 예약 전에 미리 안내해 드립니다.",
     "f2q": "몇 명까지 탈 수 있나요?",
     "f2a": "EV6 전기차 1대로 최대 4인, 캐리어 3개까지 탑승할 수 있습니다.",
     "f3q": "서울·수도권 병원 왕복도 가능한가요?",
@@ -1299,7 +1340,7 @@ const I18N = {
     "s2t": "EV6 安全配備全滿",
     "s2d": "安靜舒適的電動車乘坐體驗",
     "s3t": "24小時預約・營運",
-    "s3d": "電話、簡訊或 LINE 隨時預約",
+    "s3d": "電話、簡訊、KakaoTalk、LINE 或微信隨時預約",
     "s4t": "出發前報價透明",
     "s4d": "告知出發地、目的地、日期、人數與行李，預約前為您報價",
     "svcTitle": "服務項目",
@@ -1348,7 +1389,7 @@ const I18N = {
     "btnCopy": "複製訊息",
     "btnSms": "以簡訊傳送",
     "btnCall": "撥打電話",
-    "copied": "已複製！請貼上至簡訊、KakaoTalk 或 LINE 傳送。",
+    "copied": "已複製！請貼上至簡訊、KakaoTalk、LINE 或微信傳送。",
     "copyFail": "無法自動複製。請長按選取的訊息手動複製。",
     "paxUnit": "人",
     "paxUnitPlural": "人",
@@ -1358,7 +1399,7 @@ const I18N = {
     "prevTo": "(請輸入目的地)",
     "whenTbd": "時間另議",
     "contactTitle": "預約與聯絡方式",
-    "contactDesc": "24 小時可透過電話、簡訊或 LINE 洽詢，我們會儘快回覆。",
+    "contactDesc": "24 小時可透過電話、簡訊、KakaoTalk、LINE 或微信洽詢，我們會儘快回覆。",
     "chPhoneTitle": "24小時電話預約",
     "chPhoneBtn": "撥打電話",
     "chSmsTitle": "簡訊預約",
@@ -1369,9 +1410,18 @@ const I18N = {
     "chLineTitle": "LINE 預約・海外旅客",
     "chLineDesc": "掃描 QR Code 加入 LINE，傳送出發地、目的地、時間與人數，我們會儘快回覆。",
     "lineAlt": "釜山長途 OK Call 計程車 LINE 預約 QR Code",
+    "chLineScan": "掃碼加好友",
+    "chWechatTitle": "微信 (WeChat) 預約・海外旅客",
+    "chWechatScan": "掃碼加好友",
+    "chWechatDesc": "掃描 QR Code 加微信好友，傳送出發地、目的地、時間與人數，我們會儘快回覆。",
+    "wechatAlt": "釜山長途 OK Call 計程車 微信 (WeChat) 預約 QR Code",
+    "chKakaoTitle": "KakaoTalk 預約・海外旅客",
+    "chKakaoScan": "掃碼加好友",
+    "chKakaoDesc": "掃描 QR Code 或搜尋 KakaoTalk ID bstaxi 加好友，傳送出發地、目的地、時間與人數，我們會儘快回覆。",
+    "kakaoAlt": "釜山長途 OK Call 計程車 KakaoTalk 預約 QR Code",
     "faqTitle": "常見問題",
     "f1q": "如何取得報價？",
-    "f1a": "請將出發地、目的地、出發時間、人數與行李數量以電話、簡訊或 LINE 告知，我們會在預約前為您報價。",
+    "f1a": "請將出發地、目的地、出發時間、人數與行李數量以電話、簡訊、KakaoTalk、LINE 或微信告知，我們會在預約前為您報價。",
     "f2q": "最多可以乘坐幾人？",
     "f2a": "EV6 電動車一台最多可乘 4 人，可放 3 件行李。",
     "f3q": "可以往返首爾・首都圈的醫院嗎？",
@@ -1426,7 +1476,7 @@ const I18N = {
     "s2t": "EV6 安全オプション フル装備",
     "s2d": "静かで快適な電気自動車の乗り心地",
     "s3t": "24時間 予約・運行",
-    "s3d": "電話・SMS・LINE でいつでも予約受付",
+    "s3d": "電話・SMS・KakaoTalk・LINE・WeChat でいつでも予約受付",
     "s4t": "事前のお見積り案内",
     "s4d": "出発地・到着地・日時・人数・荷物をお知らせいただければ事前にご案内します",
     "svcTitle": "運行サービスのご案内",
@@ -1475,7 +1525,7 @@ const I18N = {
     "btnCopy": "メッセージをコピー",
     "btnSms": "SMSで送信",
     "btnCall": "電話をかける",
-    "copied": "コピーしました！SMS・KakaoTalk・LINEに貼り付けて送信してください。",
+    "copied": "コピーしました！SMS・KakaoTalk・LINE・WeChatに貼り付けて送信してください。",
     "copyFail": "自動コピーできませんでした。選択されたメッセージを長押ししてコピーしてください。",
     "paxUnit": "名",
     "paxUnitPlural": "名",
@@ -1485,7 +1535,7 @@ const I18N = {
     "prevTo": "(到着地を入力)",
     "whenTbd": "日時応相談",
     "contactTitle": "予約・連絡先",
-    "contactDesc": "電話・SMS・LINE で 24 時間お問い合わせいただけます。すぐにご返信いたします。",
+    "contactDesc": "電話・SMS・KakaoTalk・LINE・WeChat で 24 時間お問い合わせいただけます。すぐにご返信いたします。",
     "chPhoneTitle": "24時間 電話予約",
     "chPhoneBtn": "電話をかける",
     "chSmsTitle": "SMS予約",
@@ -1496,9 +1546,18 @@ const I18N = {
     "chLineTitle": "LINE予約・海外のお客様",
     "chLineDesc": "QRコードを読み取り、LINEで出発地・到着地・日時・人数をお送りいただければ、すぐにご返信します。",
     "lineAlt": "釜山 長距離 OKコールタクシー LINE予約 QRコード",
+    "chLineScan": "QRをスキャンして追加",
+    "chWechatTitle": "WeChat (微信) 予約・海外のお客様",
+    "chWechatScan": "QRをスキャンして追加",
+    "chWechatDesc": "QRコードを読み取り、WeChat（微信）で出発地・到着地・日時・人数をお送りいただければ、すぐにご返信します。",
+    "wechatAlt": "釜山 長距離 OKコールタクシー WeChat（微信）予約 QRコード",
+    "chKakaoTitle": "KakaoTalk 予約・海外のお客様",
+    "chKakaoScan": "QRをスキャンして追加",
+    "chKakaoDesc": "QRコードを読み取るか、KakaoTalkで ID「bstaxi」を検索して友だち追加し、出発地・到着地・日時・人数をお送りいただければ、すぐにご返信します。",
+    "kakaoAlt": "釜山 長距離 OKコールタクシー KakaoTalk 予約 QRコード",
     "faqTitle": "よくあるご質問",
     "f1q": "料金はどのように確認できますか？",
-    "f1a": "出発地・到着地・日時・人数・荷物の数を電話・SMS・LINEでお知らせいただければ、予約前に事前にご案内します。",
+    "f1a": "出発地・到着地・日時・人数・荷物の数を電話・SMS・KakaoTalk・LINE・WeChatでお知らせいただければ、予約前に事前にご案内します。",
     "f2q": "何名まで乗れますか？",
     "f2a": "EV6 電気自動車1台で最大4名、スーツケース3個まで積載できます。",
     "f3q": "ソウル・首都圏の病院への往復も可能ですか？",
@@ -1553,7 +1612,7 @@ const I18N = {
     "s2t": "EV6 Full Safety Options",
     "s2d": "Quiet and comfortable electric ride",
     "s3t": "24/7 Booking & Service",
-    "s3d": "Book anytime by phone, SMS or LINE",
+    "s3d": "Book anytime by phone, SMS, KakaoTalk, LINE or WeChat",
     "s4t": "Clear Pre-Trip Quote",
     "s4d": "Tell us your route, date, group size and luggage for an upfront quote",
     "svcTitle": "Services",
@@ -1602,7 +1661,7 @@ const I18N = {
     "btnCopy": "Copy Message",
     "btnSms": "Send via SMS",
     "btnCall": "Call Now",
-    "copied": "Copied! Paste it into SMS, KakaoTalk or LINE.",
+    "copied": "Copied! Paste it into SMS, KakaoTalk, LINE or WeChat.",
     "copyFail": "Couldn't copy automatically. Long-press the selected message to copy.",
     "paxUnit": " pax",
     "paxUnitPlural": " pax",
@@ -1612,7 +1671,7 @@ const I18N = {
     "prevTo": "(Destination)",
     "whenTbd": "Time TBD",
     "contactTitle": "Booking & Channels",
-    "contactDesc": "Reach us 24/7 by phone, SMS or LINE.",
+    "contactDesc": "Reach us 24/7 by phone, SMS, KakaoTalk, LINE or WeChat.",
     "chPhoneTitle": "24/7 Phone Booking",
     "chPhoneBtn": "Call",
     "chSmsTitle": "SMS Booking",
@@ -1623,9 +1682,18 @@ const I18N = {
     "chLineTitle": "LINE Booking · Overseas Guests",
     "chLineDesc": "Scan the QR code and send your pickup, destination, date and group size on LINE for a quick reply.",
     "lineAlt": "Busan OK Call Taxi LINE booking QR code",
+    "chLineScan": "Scan QR to add",
+    "chWechatTitle": "WeChat Booking · Overseas Guests",
+    "chWechatScan": "Scan QR to add",
+    "chWechatDesc": "Scan the QR code to add us on WeChat and send your pickup, destination, date and group size for a quick reply.",
+    "wechatAlt": "Busan OK Call Taxi WeChat booking QR code",
+    "chKakaoTitle": "KakaoTalk Booking · Overseas Guests",
+    "chKakaoScan": "Scan QR to add",
+    "chKakaoDesc": "Scan the QR code or search KakaoTalk ID bstaxi, then send your pickup, destination, date and group size for a quick reply.",
+    "kakaoAlt": "Busan OK Call Taxi KakaoTalk booking QR code",
     "faqTitle": "FAQ",
     "f1q": "How do I get a fare quote?",
-    "f1a": "Send your pickup, destination, date, group size and luggage by phone, SMS or LINE and we'll confirm your fare before booking.",
+    "f1a": "Send your pickup, destination, date, group size and luggage by phone, SMS, KakaoTalk, LINE or WeChat and we'll confirm your fare before booking.",
     "f2q": "How many passengers can ride?",
     "f2a": "Our EV6 seats up to 4 passengers with room for 3 suitcases.",
     "f3q": "Do you do round-trips to hospitals in Seoul?",
