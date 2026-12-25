@@ -74,20 +74,24 @@
     --num: "Barlow Condensed", "Pretendard", sans-serif;
   }
 
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html { scroll-behavior: smooth; }
+  *, *::before, *::after { box-sizing: border-box; }
+  * { -webkit-tap-highlight-color: transparent; }
+  html {
+    scroll-behavior: smooth; overflow-x: clip;
+    scroll-padding-bottom: calc(96px + env(safe-area-inset-bottom));
+  }
   body {
     margin: 0;
     font-family: var(--font);
     background: var(--paper);
     color: var(--ink);
     line-height: 1.58;
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
-    overflow-x: hidden;
+    padding-bottom: calc(112px + env(safe-area-inset-bottom));
+    overflow-x: clip;
   }
   a { color: inherit; text-decoration: none; }
   button, input, select, textarea { font-family: inherit; font-size: 16px; }
-  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 18px; }
+  .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 18px; min-width: 0; }
   section[id] { scroll-margin-top: 86px; }
 
   /* ---------- Top bar ---------- */
@@ -150,7 +154,8 @@
     background: repeating-linear-gradient(90deg, var(--mint) 0 30px, transparent 30px 52px);
     opacity: 0.6;
   }
-  .hero-grid { display: grid; grid-template-columns: 1fr; gap: 26px; align-items: center; }
+  .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; align-items: center; }
+  .hero-grid > * { min-width: 0; }
   .hero-badge {
     display: inline-flex; align-items: center; gap: 8px;
     background: rgba(22, 224, 176, 0.12); border: 1px solid rgba(22, 224, 176, 0.42);
@@ -244,7 +249,7 @@
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 20px 18px; box-shadow: var(--shadow);
   }
-  .fare-list { display: grid; grid-template-columns: 1fr; }
+  .fare-list { display: grid; grid-template-columns: minmax(0, 1fr); }
   .fare-row {
     display: flex; align-items: center; justify-content: space-between; gap: 12px;
     padding: 14px 4px; border-bottom: 1px solid var(--line);
@@ -256,7 +261,7 @@
     font-size: 14px; font-weight: 800; color: var(--mint-ink);
     background: var(--mint-soft); border-radius: 10px; padding: 8px 12px; white-space: nowrap;
   }
-  .route-grid { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .route-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
   .route-box { border: 1px solid var(--line); border-radius: var(--radius-sm); padding: 14px; background: #F8FBFC; }
   .route-box strong { display: block; font-size: 15px; font-weight: 800; color: var(--ink); margin-bottom: 4px; word-break: keep-all; }
   .route-box span { font-size: 13px; color: var(--ink-sub); word-break: keep-all; }
@@ -272,38 +277,50 @@
       radial-gradient(ellipse 80% 50% at 90% 0%, rgba(22, 224, 176, 0.16), transparent 60%),
       var(--navy);
     color: #FFFFFF; border-radius: 22px; padding: 24px 18px;
-    position: relative; overflow: hidden;
+    position: relative; overflow: hidden; min-width: 0; max-width: 100%;
   }
   .quote-card .section-title { color: #FFFFFF; }
   .quote-card .section-desc { color: rgba(255, 255, 255, 0.84); }
-  .form-grid { display: grid; grid-template-columns: 1fr; gap: 12px; margin-top: 18px; }
+  .form-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin-top: 18px; }
+  .field { min-width: 0; max-width: 100%; }
   .field label { display: block; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.88); margin-bottom: 6px; }
   .field input, .field select {
-    width: 100%; min-height: 48px; border-radius: 11px;
+    display: block; width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box;
+    min-height: 48px; border-radius: 11px;
     border: 1px solid rgba(255, 255, 255, 0.24);
     background: rgba(255, 255, 255, 0.08); color: #FFFFFF;
     padding: 10px 12px; outline: none; color-scheme: dark;
   }
+  /* datetime-local has a wide intrinsic width on mobile Chromium — keep it inside the column */
+  .field input[type="datetime-local"] { min-width: 0; width: 100%; max-width: 100%; }
+  .field input[type="datetime-local"]::-webkit-date-and-time-value { text-align: left; }
+  .field-hint { display: block; margin-top: 6px; font-size: 12.5px; line-height: 1.45; color: rgba(255, 255, 255, 0.7); }
+  .field-hint[hidden] { display: none; }
   .field select option { color: #0C1B2A; background: #FFFFFF; }
   .field input::placeholder { color: rgba(255, 255, 255, 0.58); }
   .field input:focus, .field select:focus {
     border-color: var(--mint); background: rgba(255, 255, 255, 0.12);
     box-shadow: 0 0 0 3px rgba(22, 224, 176, 0.2);
   }
-  .stepper-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .stepper-row { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .stepper-row > div { min-width: 0; }
   .stepper {
     display: flex; align-items: center; justify-content: space-between;
     background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.24);
     border-radius: 11px; height: 48px; padding: 0 6px;
+    width: 100%; min-width: 0; max-width: 100%;
   }
   .stepper button {
-    width: 38px; height: 38px; border-radius: 9px; border: 0;
+    width: 38px; height: 38px; border-radius: 9px; border: 0; flex-shrink: 0;
     background: rgba(255, 255, 255, 0.16); color: #FFFFFF;
     font-size: 22px; font-weight: 700; line-height: 1;
     cursor: pointer; display: grid; place-items: center;
   }
   .stepper button:disabled { opacity: 0.35; cursor: not-allowed; }
-  .stepper output { font-size: 16px; font-weight: 800; color: var(--mint); min-width: 58px; text-align: center; }
+  .stepper output {
+    font-size: 16px; font-weight: 800; color: var(--mint); text-align: center;
+    flex: 1 1 auto; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
   .preview-label { display: block; margin: 18px 0 6px; font-size: 13px; font-weight: 700; color: rgba(255, 255, 255, 0.86); }
   .preview-box {
     background: rgba(255, 255, 255, 0.07);
@@ -311,8 +328,9 @@
     border-radius: 13px; padding: 14px; font-size: 14px; line-height: 1.65;
     color: #F2FFFB; white-space: pre-wrap; word-break: break-word;
     user-select: text; -webkit-user-select: text; min-height: 96px;
+    min-width: 0; max-width: 100%;
   }
-  .quote-actions { display: grid; grid-template-columns: 1fr; gap: 10px; margin-top: 14px; }
+  .quote-actions { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin-top: 14px; }
   .copy-toast {
     display: none; margin-top: 10px; text-align: center;
     font-size: 13.5px; font-weight: 700; color: var(--mint);
@@ -320,12 +338,13 @@
   .copy-toast.show { display: block; }
 
   /* ---------- Contact / channels ---------- */
-  .contact-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+  .contact-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
   .channel-card {
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 18px; display: flex; align-items: center; justify-content: space-between;
-    gap: 14px; box-shadow: var(--shadow);
+    gap: 14px; box-shadow: var(--shadow); min-width: 0; max-width: 100%;
   }
+  .channel-card > div { min-width: 0; }
   .channel-card strong { display: block; font-size: 16px; font-weight: 800; color: var(--ink); margin-bottom: 2px; word-break: keep-all; }
   .channel-sub { font-size: 13.5px; color: var(--ink-sub); word-break: keep-all; }
   .channel-badge {
@@ -338,7 +357,9 @@
     grid-column: 1 / -1;
     background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
     padding: 16px 18px; display: flex; align-items: center; gap: 16px; box-shadow: var(--shadow);
+    min-width: 0; max-width: 100%;
   }
+  .line-card > div { min-width: 0; }
   .line-qr-frame {
     width: 108px; height: 108px; padding: 8px; flex-shrink: 0;
     background: #FFFFFF; border: 1px solid var(--line); border-radius: 14px;
@@ -379,6 +400,12 @@
   .bottom-cta-inner { max-width: 1040px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 1fr; gap: 10px; }
   .bottom-cta .btn-primary, .bottom-cta .btn-ghost { min-height: 48px; padding: 0 10px; font-size: 15px; }
 
+  @media (max-width: 400px) {
+    .stepper { padding: 0 4px; }
+    .stepper button { width: 34px; height: 34px; }
+    .stepper output { font-size: 15px; }
+  }
+
   @media (max-width: 520px) {
     .topbar .wrap { padding: 0 12px; }
     .brand { font-size: 15px; gap: 5px; }
@@ -393,13 +420,13 @@
     body { padding-bottom: 0; }
     .bottom-cta { display: none; }
     .hero { padding: 56px 0 52px; }
-    .hero-grid { grid-template-columns: 1.08fr 0.92fr; gap: 34px; }
+    .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 34px; }
     .strength-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .route-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-    .form-grid { grid-template-columns: 1fr 1fr; }
+    .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .field.full { grid-column: 1 / -1; }
     .quote-card { padding: 30px 28px; }
-    .quote-actions { grid-template-columns: 1fr 1fr 1fr; }
+    .quote-actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .contact-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .section { padding: 44px 0; }
     .section-tight { padding: 26px 0 44px; }
@@ -694,6 +721,7 @@
         <div class="field">
           <label for="q-when" data-i18n="lblWhen">출발 일시</label>
           <input id="q-when" type="datetime-local">
+          <span class="field-hint" id="q-when-hint" data-i18n="whenHint">눌러서 날짜와 시간을 선택해 주세요</span>
         </div>
         <div class="field">
           <label for="q-note" data-i18n="lblNote">요청사항 (선택)</label>
@@ -896,6 +924,7 @@ const I18N = {
     "lblFrom": "출발지",
     "lblTo": "도착지",
     "lblWhen": "출발 일시",
+    "whenHint": "눌러서 날짜와 시간을 선택해 주세요",
     "lblPax": "인원",
     "lblBags": "캐리어 / 큰 짐",
     "lblNote": "요청사항 (선택)",
@@ -1001,6 +1030,7 @@ const I18N = {
     "lblFrom": "出發地",
     "lblTo": "目的地",
     "lblWhen": "出發日期時間",
+    "whenHint": "點選即可選擇日期與時間",
     "lblPax": "人數",
     "lblBags": "行李件數",
     "lblNote": "備註（選填）",
@@ -1106,6 +1136,7 @@ const I18N = {
     "lblFrom": "出発地",
     "lblTo": "到着地",
     "lblWhen": "ご乗車日時",
+    "whenHint": "タップして日時を選択してください",
     "lblPax": "人数",
     "lblBags": "スーツケース / 荷物",
     "lblNote": "ご要望（任意）",
@@ -1211,6 +1242,7 @@ const I18N = {
     "lblFrom": "Pickup",
     "lblTo": "Destination",
     "lblWhen": "Date & Time",
+    "whenHint": "Tap to choose the date and time",
     "lblPax": "Passengers",
     "lblBags": "Suitcases / Luggage",
     "lblNote": "Requests (optional)",
@@ -1352,6 +1384,8 @@ function updatePreview() {
   const text = buildMessage();
   $("#quote-preview").textContent = text;
   $("#btn-sms").href = `sms:01074340119?body=${encodeURIComponent(text)}`;
+  const hint = $("#q-when-hint");
+  if (hint) hint.hidden = !!$("#q-when").value;
 }
 
 function applyLang(lang) {
