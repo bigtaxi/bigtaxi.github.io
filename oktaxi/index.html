@@ -26,7 +26,7 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Black+Han+Sans&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
 <!-- JSON-LD 구조화 데이터 -->
@@ -142,16 +142,16 @@
   .lang-btn.active { background: var(--yellow); color: var(--yellow-ink); }
 
   /* CJK fallback headings */
-  html[lang="ja"] .hero-title, html[lang="zh-Hant"] .hero-title { font-size: clamp(27px, 6.4vw, 46px); }
   html[lang="ja"] [data-i18n], html[lang="zh-Hant"] [data-i18n],
   html[lang="ja"] [data-i18n-html], html[lang="zh-Hant"] [data-i18n-html] { word-break: normal; }
 
   /* ---------- Hero ---------- */
   .hero {
     background:
-      radial-gradient(ellipse 85% 60% at 86% 8%, rgba(254, 229, 0, 0.16), transparent 62%),
+      radial-gradient(ellipse 72% 54% at 22% 24%, rgba(254, 229, 0, 0.15), transparent 64%),
+      radial-gradient(ellipse 85% 60% at 86% 8%, rgba(254, 229, 0, 0.14), transparent 62%),
       radial-gradient(ellipse 65% 55% at 6% 96%, rgba(254, 229, 0, 0.07), transparent 60%),
-      linear-gradient(180deg, #101319 0%, #151922 100%);
+      linear-gradient(180deg, #0B0E14 0%, #101319 44%, #151922 100%);
     color: #FFFFFF; padding: 32px 0 34px; position: relative; overflow: hidden;
   }
   .hero::after {
@@ -168,9 +168,64 @@
     padding: 7px 13px; border-radius: 999px; margin-bottom: 16px; white-space: nowrap;
   }
   .hero-badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--yellow); display: inline-block; }
+  /* ---------- Hero brand signboard ---------- */
+  .signboard {
+    --sb-size: clamp(44px, 13.2vw, 74px);
+    position: relative; isolation: isolate;
+    margin: 0 0 16px; display: flex; flex-direction: column; align-items: flex-start;
+    font-weight: 400; line-height: 1; word-break: keep-all;
+  }
+  .signboard::before {
+    content: ""; position: absolute; z-index: -1; pointer-events: none;
+    left: -14%; top: -22%; width: 112%; height: 144%;
+    background: radial-gradient(ellipse 58% 54% at 36% 58%, rgba(254, 229, 0, 0.24) 0%, rgba(254, 229, 0, 0.09) 44%, transparent 74%);
+    filter: blur(16px);
+  }
+  .sb-top {
+    display: block; font-size: clamp(21px, 5.9vw, 34px); font-weight: 800; letter-spacing: 0.02em;
+    color: #FFFFFF; line-height: 1.15; margin-bottom: clamp(2px, 0.8vw, 6px);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.5); white-space: nowrap;
+  }
+  .sb-row { display: inline-flex; align-items: center; gap: clamp(8px, 2.2vw, 16px); max-width: 100%; }
+  .sb-main {
+    display: inline-block;
+    font-family: "Black Han Sans", "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "PingFang TC", "Microsoft JhengHei", "Hiragino Sans", "Yu Gothic", sans-serif;
+    font-size: var(--sb-size); font-weight: 400; line-height: 1.04; letter-spacing: -0.02em;
+    padding: 0 0 0.06em; margin-bottom: -0.06em;
+    background: linear-gradient(180deg, #FFF59D 0%, #FEE500 52%, #E5A900 100%);
+    -webkit-background-clip: text; background-clip: text;
+    color: transparent; -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0.03em 0.015em rgba(46, 31, 0, 0.9)) drop-shadow(0 0 0.34em rgba(254, 229, 0, 0.32));
+    white-space: nowrap;
+  }
+  @supports not ((-webkit-background-clip: text) or (background-clip: text)) {
+    .sb-main { color: var(--yellow); -webkit-text-fill-color: currentColor; }
+  }
+  .sb-seal {
+    display: inline-flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0;
+    font-family: var(--num); font-size: calc(var(--sb-size) * 0.275); font-weight: 800;
+    line-height: 0.96; letter-spacing: 0; color: #FFF8DC;
+    padding: 0.3em 0.42em; border-radius: 0.2em;
+    background: linear-gradient(180deg, #E53935 0%, #C62828 52%, #8E1414 100%);
+    border: 0.075em solid #FFD54F;
+    box-shadow: 0 0 0 0.055em rgba(16, 19, 25, 0.95), 0 0.28em 0.7em rgba(0, 0, 0, 0.5), 0 0 1em rgba(254, 229, 0, 0.22);
+    text-shadow: 0 0.05em 0 rgba(0, 0, 0, 0.4);
+  }
+  .sb-seal span { display: block; }
+  .sb-sub {
+    display: block; margin-top: clamp(9px, 2.4vw, 16px);
+    font-family: var(--num); font-size: clamp(12.5px, 3.1vw, 18px); font-weight: 700;
+    letter-spacing: 0.22em; color: #F3EBB8; line-height: 1.2; white-space: nowrap;
+  }
+  html[lang="zh-Hant"] .signboard { --sb-size: clamp(42px, 12.6vw, 72px); }
+  html[lang="zh-Hant"] .sb-main, html[lang="ja"] .sb-main { font-family: var(--font); font-weight: 900; letter-spacing: -0.03em; }
+  html[lang="ja"] .signboard { --sb-size: clamp(36px, 11.6vw, 66px); }
+  html[lang="en"] .signboard { --sb-size: clamp(36px, 11.6vw, 66px); }
+  html[lang="en"] .sb-main { font-family: var(--num); font-weight: 800; letter-spacing: 0.005em; }
+  html[lang="en"] .sb-sub { letter-spacing: 0.16em; }
   .hero-title {
-    margin: 0 0 14px; font-size: clamp(30px, 7.2vw, 52px); line-height: 1.16;
-    font-weight: 800; letter-spacing: -0.03em; word-break: keep-all; color: #FFFFFF;
+    margin: 0 0 12px; font-size: clamp(19px, 4.9vw, 28px); line-height: 1.28;
+    font-weight: 800; letter-spacing: -0.02em; word-break: keep-all; color: #FFFFFF;
   }
   .hero-title em { font-style: normal; color: var(--yellow); }
   .hero-sub {
@@ -428,6 +483,11 @@
     body { padding-bottom: 0; }
     .bottom-cta { display: none; }
     .hero { padding: 56px 0 52px; }
+    .signboard { --sb-size: clamp(60px, 7.8vw, 92px); }
+    html[lang="zh-Hant"] .signboard { --sb-size: clamp(56px, 7.2vw, 84px); }
+    html[lang="ja"] .signboard, html[lang="en"] .signboard { --sb-size: clamp(48px, 6.4vw, 80px); }
+    .sb-top { font-size: 34px; }
+    .sb-sub { font-size: 17px; }
     .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr); gap: 34px; }
     .strength-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .route-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -596,7 +656,15 @@
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <div class="hero-badge"><i aria-hidden="true"></i><span data-i18n="heroBadge">EV6 전기차 · 24시간 예약</span></div>
-      <h1 class="hero-title" data-i18n-html="heroTitle">부산 출발 전국 장거리 ·<br><em>김해공항 예약</em> 전문</h1>
+      <h1 class="signboard">
+        <span class="sb-top" data-i18n="sbTop">부산 장거리</span>
+        <span class="sb-row">
+          <span class="sb-main" data-i18n="sbMain">OK콜택시</span>
+          <span class="sb-seal" aria-hidden="true"><span>E</span><span>V</span><span>6</span></span>
+        </span>
+        <span class="sb-sub" data-i18n="sbSub">OK CALL TAXI · 010-7434-0119</span>
+      </h1>
+      <p class="hero-title" data-i18n-html="heroTitle">부산 출발 전국 장거리 ·<br><em>김해공항 예약</em> 전문</p>
       <p class="hero-sub" data-i18n="heroSub">EV6 전기차 · 수행기사 출신 · 24시간 예약 · 최대 4인. 안전옵션 풀장착 EV6로 조용하고 쾌적하게, 정시·안전·친절하게 모십니다.</p>
       <div class="hero-actions">
         <a class="btn-primary" href="#quote" data-i18n="heroCtaQuote">간편 견적 받기</a>
@@ -1066,6 +1134,9 @@ const I18N = {
     "navQuote": "간편 견적",
     "navContact": "예약 문의",
     "heroBadge": "EV6 전기차 · 24시간 예약",
+    "sbTop": "부산 장거리",
+    "sbMain": "OK콜택시",
+    "sbSub": "OK CALL TAXI · 010-7434-0119",
     "heroTitle": "부산 출발 전국 장거리 ·<br><em>김해공항 예약</em> 전문",
     "heroSub": "EV6 전기차 · 수행기사 출신 · 24시간 예약 · 최대 4인. 안전옵션 풀장착 EV6로 조용하고 쾌적하게, 정시·안전·친절하게 모십니다.",
     "heroCtaQuote": "간편 견적 받기",
@@ -1190,6 +1261,9 @@ const I18N = {
     "navQuote": "快速報價",
     "navContact": "預約洽詢",
     "heroBadge": "EV6 電動車・24小時預約",
+    "sbTop": "釜山長途",
+    "sbMain": "OK 計程車",
+    "sbSub": "OK CALL TAXI · 010-7434-0119",
     "heroTitle": "釜山出發 韓國長途 ·<br><em>金海機場預約</em> 專門",
     "heroSub": "EV6 電動車・隨行司機出身・24小時預約・最多 4 人。全配安全配備的 EV6，安靜舒適、準時安全地接送您。",
     "heroCtaQuote": "快速取得報價",
@@ -1314,6 +1388,9 @@ const I18N = {
     "navQuote": "かんたん見積り",
     "navContact": "予約・お問い合せ",
     "heroBadge": "EV6 電気自動車・24時間予約",
+    "sbTop": "釜山 長距離",
+    "sbMain": "OKタクシー",
+    "sbSub": "OK CALL TAXI · 010-7434-0119",
     "heroTitle": "釜山発 全国長距離 ·<br><em>金海空港予約</em> 専門",
     "heroSub": "EV6 電気自動車・役員専属ドライバー出身・24時間予約・最大4名。安全オプションをフル装備した EV6 で、静かで快適に、時間どおり安全にご案内します。",
     "heroCtaQuote": "かんたん見積り",
@@ -1438,6 +1515,9 @@ const I18N = {
     "navQuote": "Quick Quote",
     "navContact": "Contact",
     "heroBadge": "EV6 Electric · 24/7 Booking",
+    "sbTop": "BUSAN LONG-DISTANCE",
+    "sbMain": "OK CALL TAXI",
+    "sbSub": "24H RESERVATION · 010-7434-0119",
     "heroTitle": "Busan to <em>Nationwide Long Distance</em> ·<br>Gimhae Airport Specialists",
     "heroSub": "EV6 electric vehicle · Former executive chauffeur · 24/7 reservations · Up to 4 passengers. Quiet, comfy and punctual rides in a fully equipped EV6.",
     "heroCtaQuote": "Get a Quick Quote",
